@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#101011">
+  <title>ZERO DRAW | バチ プレゼント抽選</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="shell top-inner">
+    <a class="brand" href="#main">ZERO <span>DRAW</span></a>
+    <a class="history-link" href="#history">抽選履歴</a>
+  </div></header>
+  <main id="main" class="shell">
+    <header class="intro">
+      <p class="eyebrow"><span></span> TAIKO GIVEAWAY</p>
+      <h1>バチ プレゼント<span>抽選会</span></h1>
+      <p>Xの応募者を登録して、当選者と補欠を抽選できます。</p>
+    </header>
+
+    <div class="workspace">
+      <section class="panel entrants" aria-labelledby="entrants-title">
+        <header class="panel-head"><h2 id="entrants-title">応募者</h2><span class="count"><strong id="total">0</strong> 名</span></header>
+        <form id="bulk-form">
+          <label for="bulk">ユーザー名を一括登録</label>
+          <textarea id="bulk" rows="3" placeholder="@taiko_fan&#10;@don_player" aria-describedby="bulk-help"></textarea>
+          <p class="hint" id="bulk-help">改行・空白・カンマで区切れます。</p>
+          <button class="secondary" type="submit">一括登録</button>
+        </form>
+        <form id="single-form" class="single">
+          <label for="single">ユーザー名を個別追加</label>
+          <div class="inline"><input id="single" type="text" placeholder="@username" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="secondary" type="submit">追加</button></div>
+        </form>
+        <p id="entry-status" class="feedback" role="status"></p>
+        <div class="list-heading"><h3>応募者リスト</h3><span id="confirmed">フォロー確認済み 0 名</span></div>
+        <ul id="entries" class="entries"></ul>
+      </section>
+
+      <section class="panel drawing" aria-labelledby="draw-title">
+        <header class="panel-head"><h2 id="draw-title">抽選ステージ</h2><span id="eligible" class="hint"></span></header>
+        <form id="draw-form">
+          <div class="numbers">
+            <div><label for="winners">当選人数</label><input id="winners" type="number" inputmode="numeric" min="1" step="1" value="1" required></div>
+            <div><label for="alternates">補欠人数</label><input id="alternates" type="number" inputmode="numeric" min="0" step="1" value="0" required></div>
+          </div>
+          <label class="check"><input id="follow-only" type="checkbox"> フォロー確認済みの応募者のみ抽選</label>
+          <div class="reel"><span class="reel-edge" aria-hidden="true"></span><span id="reel" aria-hidden="true">— — —</span><span class="reel-edge" aria-hidden="true"></span></div>
+          <button id="start" class="primary" type="submit">抽選スタート</button>
+          <p id="draw-status" class="feedback" role="status"></p>
+        </form>
+        <section id="result" class="result" hidden aria-labelledby="result-title">
+          <div class="panel-head"><h3 id="result-title">抽選結果</h3><button id="save" class="secondary" type="button">画像を保存</button></div>
+          <p id="result-meta" class="hint"></p>
+          <div id="result-lists" class="result-lists"></div>
+          <p id="save-status" class="feedback" role="status"></p>
+          <div id="image-exports"></div>
+        </section>
+      </section>
+    </div>
+
+    <section class="panel history" id="history" aria-labelledby="history-title">
+      <header class="panel-head"><h2 id="history-title">抽選履歴</h2></header>
+      <div id="history-list"></div>
+    </section>
+    <p id="storage-status" class="feedback" role="status"></p>
+  </main>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+</body>
+</html>
